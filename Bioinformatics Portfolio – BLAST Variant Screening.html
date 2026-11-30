@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bioinformatics Portfolio – BLAST Variant Screening Pipeline</title>
+<style>
+:root{--bg:#f7f9fb;--card:#fff;--ink:#14212b;--mute:#5a6b78;--line:#dde4ea;--acc:#0f7b6c;--acc2:#1d6fd6;--code:#0f1c24;--codeink:#d6ecf2;--warn:#fff4d6;--warnink:#6b4a00;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d151b;--card:#14202a;--ink:#e6eef3;--mute:#93a5b2;--line:#233341;--acc:#3dd1b8;--acc2:#6aa7ff;--code:#081015;--codeink:#cfe8ef;--warn:#3a2f10;--warnink:#f1d58a}}
+:root[data-theme="dark"]{--bg:#0d151b;--card:#14202a;--ink:#e6eef3;--mute:#93a5b2;--line:#233341;--acc:#3dd1b8;--acc2:#6aa7ff;--code:#081015;--codeink:#cfe8ef;--warn:#3a2f10;--warnink:#f1d58a}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
+nav .wrap{display:flex;gap:18px;align-items:center;overflow-x:auto;padding:12px 20px;white-space:nowrap}
+nav b{margin-right:auto}nav a{color:var(--mute);text-decoration:none;font-size:14px}nav a:hover{color:var(--acc)}
+header{padding:64px 0 40px}
+.tag{display:inline-block;font:600 12px/1 ui-monospace,Menlo,monospace;color:var(--acc);border:1px solid var(--acc);border-radius:99px;padding:6px 10px;margin-bottom:16px}
+h1{font-size:clamp(28px,5vw,46px);line-height:1.15;margin:0 0 14px}
+h2{font-size:26px;margin:0 0 6px}h3{margin:0 0 6px;font-size:17px}
+.lead{color:var(--mute);font-size:18px;max-width:700px}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.btn{padding:10px 16px;border-radius:8px;text-decoration:none;font-weight:600;font-size:15px;border:1px solid var(--acc);color:var(--acc)}
+.btn.p{background:var(--acc);color:var(--bg)}
+section{padding:40px 0;border-top:1px solid var(--line)}
+.sub{color:var(--mute);margin:0 0 22px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+.card p{margin:0;color:var(--mute);font-size:14.5px}
+.num{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:8px;background:var(--acc2);color:#fff;font-weight:700;font-size:14px;margin-bottom:8px}
+.stats{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;text-align:center}
+.stat b{display:block;font-size:30px;color:var(--acc)}.stat span{font-size:13px;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:13px ui-monospace,Menlo,monospace;background:var(--card);border:1px solid var(--line);padding:6px 10px;border-radius:8px}
+pre{background:var(--code);color:var(--codeink);padding:16px;border-radius:12px;overflow-x:auto;font:13px/1.5 ui-monospace,Menlo,monospace;margin:0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}th{color:var(--mute);font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+.pill{padding:2px 8px;border-radius:99px;font-size:12px;font-weight:600}
+.High{background:#fde2e0;color:#9b1c13}.Low{background:#dff3e6;color:#17663a}
+.bars{display:grid;gap:8px}
+.bar{display:grid;grid-template-columns:150px 1fr 54px;gap:10px;align-items:center;font-size:14px}
+.bar i{display:block;height:12px;border-radius:6px;background:linear-gradient(90deg,var(--acc),var(--acc2))}
+.note{background:var(--warn);color:var(--warnink);border-radius:10px;padding:12px 14px;font-size:14px;margin:0 0 16px}
+ul.clean{padding-left:18px;margin:0}ul.clean li{margin:6px 0;color:var(--mute)}ul.clean b{color:var(--ink)}
+footer{padding:30px 0 50px;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+@media(max-width:560px){.bar{grid-template-columns:110px 1fr 46px}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b>Your Name · Bioinformatics</b><a href="#pipeline">Pipeline</a><a href="#results">Results</a><a href="#code">Code</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div></nav>
+
+<header><div class="wrap">
+<span class="tag">PROJECT 01 · PYTHON · BIOPYTHON · NCBI BLAST</span>
+<h1>Automated Genomic Sequence Homology &amp; BLAST Variant Screening Pipeline</h1>
+<p class="lead">An end-to-end Python pipeline that retrieves a clinically significant protein (human p53 or EGFR), runs BLAST against SwissProt, filters homologs, and screens known variants for likely functional impact. It produces a ready-to-read report.</p>
+<div class="btns"><a class="btn p" href="#results">See sample output</a><a class="btn" href="#" id="gh">GitHub repository →</a></div>
+</div></header>
+
+<section id="overview"><div class="wrap">
+<div class="stats">
+<div class="stat"><b>5</b><span>automated pipeline steps</span></div>
+<div class="stat"><b>E &lt; 1e-5</b><span>significance filter</span></div>
+<div class="stat"><b>&gt; 60%</b><span>identity filter</span></div>
+<div class="stat"><b>8</b><span>passing unit tests</span></div>
+</div></div></section>
+
+<section id="pipeline"><div class="wrap">
+<h2>How it works</h2><p class="sub">Each step is its own module, so it is easy to test and extend.</p>
+<div class="grid">
+<div class="card"><span class="num">1</span><h3>Retrieve</h3><p><code>Bio.Entrez</code> downloads FASTA by accession; the UniProt REST API supplies sequence and natural variants.</p></div>
+<div class="card"><span class="num">2</span><h3>BLAST</h3><p>Remote <code>NCBIWWW.qblast()</code> or local <code>blastp</code> against SwissProt, with XML cached for reruns.</p></div>
+<div class="card"><span class="num">3</span><h3>Parse</h3><p><code>NCBIXML</code> extracts E-value, bit score, identity, similarity, coverage and organism per hit.</p></div>
+<div class="card"><span class="num">4</span><h3>Filter &amp; analyse</h3><p>Keeps E &lt; 1e-5 and identity &gt; 60%, builds a pairwise identity matrix, and maps variants onto homolog alignments.</p></div>
+<div class="card"><span class="num">5</span><h3>Report</h3><p>Writes a markdown summary plus CSVs for hits, identity matrix and variant impact.</p></div>
+</div></div></section>
+
+<section id="results"><div class="wrap">
+<h2>Sample output</h2><p class="sub">Report produced by the pipeline’s offline demo mode.</p>
+<p class="note"><b>Synthetic data.</b> This output comes from the bundled demo dataset (a random protein with simulated orthologs), not real p53 biology. Replace it with your own live-run results before sharing.</p>
+<h3>Homolog identity to query</h3>
+<div class="bars" style="margin-bottom:26px">
+<div class="bar"><span>Pan troglodytes</span><i style="width:98.3%"></i><span>98.3%</span></div>
+<div class="bar"><span>Macaca mulatta</span><i style="width:95%"></i><span>95.0%</span></div>
+<div class="bar"><span>Bos taurus</span><i style="width:87.5%"></i><span>87.5%</span></div>
+<div class="bar"><span>Mus musculus</span><i style="width:81.7%"></i><span>81.7%</span></div>
+<div class="bar"><span>Rattus norvegicus</span><i style="width:80%"></i><span>80.0%</span></div>
+<div class="bar"><span>Gallus gallus</span><i style="width:74.2%"></i><span>74.2%</span></div>
+<div class="bar"><span>Xenopus laevis</span><i style="width:70%"></i><span>70.0%</span></div>
+<div class="bar"><span>Danio rerio</span><i style="width:65.8%"></i><span>65.8%</span></div>
+</div>
+<h3>Variant impact screening</h3>
+<div class="scroll"><table>
+<tr><th>Variant</th><th>Conservation</th><th>BLOSUM62</th><th>Impact</th><th>Annotation</th></tr>
+<tr><td>R45C</td><td>100%</td><td>−3</td><td><span class="pill High">High</span></td><td>disease-associated</td></tr>
+<tr><td>K80C</td><td>100%</td><td>−3</td><td><span class="pill High">High</span></td><td>disease-associated</td></tr>
+<tr><td>V20A</td><td>100%</td><td>0</td><td><span class="pill High">High</span></td><td>disease-associated</td></tr>
+<tr><td>F100P</td><td>100%</td><td>−4</td><td><span class="pill High">High</span></td><td>disease-associated</td></tr>
+<tr><td>polymorphism site</td><td>variable</td><td>—</td><td><span class="pill Low">Low</span></td><td>alt residue seen in homolog</td></tr>
+</table></div>
+<p class="sub" style="margin-top:14px">Impact logic: a variant is <b>High</b> when the site is conserved in ≥ 80% of homologs and the substitution scores ≤ 0 on BLOSUM62. It is <b>Low</b> when the mutant residue already occurs in a homolog. This is a transparent conservation heuristic, not a clinical classifier.</p>
+</div></section>
+
+<section id="code"><div class="wrap">
+<h2>Code highlight</h2><p class="sub">The filtering step: best HSP per hit, then the E-value and identity cutoffs.</p>
+<pre>def filter_hits(record, max_evalue=1e-5, min_identity=60.0, self_accessions=()):
+    hits = []
+    for aln in record.alignments:
+        hsp = max(aln.hsps, key=lambda h: h.score)
+        identity = 100.0 * hsp.identities / hsp.align_length
+        if not (hsp.expect &lt; max_evalue and identity &gt; min_identity):
+            continue
+        hits.append(Hit(
+            accession=aln.accession.split(".")[0],
+            organism=extract_organism(aln.hit_def),
+            evalue=hsp.expect, identity_pct=identity,
+            similarity_pct=100.0 * hsp.positives / hsp.align_length,
+            hsp=hsp, ...))
+    return hits</pre>
+<p class="sub" style="margin-top:18px">Run it:</p>
+<pre>pip install -r requirements.txt
+python -m variant_screen --demo                       # offline demo
+python -m variant_screen --email you@example.com      # live p53 run</pre>
+</div></section>
+
+<section id="skills"><div class="wrap">
+<h2>Skills demonstrated</h2><p class="sub">What this project shows.</p>
+<div class="grid">
+<div class="card"><h3>Bioinformatics</h3><ul class="clean"><li>BLAST homology search</li><li>Sequence identity &amp; similarity</li><li>Variant conservation analysis</li></ul></div>
+<div class="card"><h3>Engineering</h3><ul class="clean"><li>Modular Python package &amp; CLI</li><li>REST + Entrez API integration</li><li>Pytest suite, offline demo mode</li></ul></div>
+<div class="card"><h3>Communication</h3><ul class="clean"><li>Auto-generated markdown reports</li><li>Documented heuristics &amp; limits</li><li>Reproducible, cached runs</li></ul></div>
+</div>
+<div class="chips" style="margin-top:20px"><span class="chip">Python 3</span><span class="chip">Biopython</span><span class="chip">Bio.Entrez</span><span class="chip">NCBIWWW / NCBIXML</span><span class="chip">pandas</span><span class="chip">UniProt REST</span><span class="chip">BLAST+ CLI</span><span class="chip">pytest</span></div>
+</div></section>
+
+<section><div class="wrap">
+<h2>Limitations &amp; next steps</h2>
+<ul class="clean"><li><b>Variants</b> come from UniProt natural-variant annotations, not dbSNP.</li><li><b>Impact</b> is a conservation heuristic; adding SIFT, PolyPhen, AlphaMissense or ClinVar would strengthen it.</li><li><b>Next:</b> domain-level analysis (e.g. EGFR kinase domain), identity heatmap, Dockerfile with BLAST+ preinstalled.</li></ul>
+</div></section>
+
+<footer id="contact"><div class="wrap">
+<b>Your Name</b> · your.email@example.com · <a href="#" style="color:var(--acc)">LinkedIn</a> · <a href="#" style="color:var(--acc)">GitHub</a><br>
+Edit the name, email and link placeholders before sharing.
+</div></footer>
+</body>
+</html>

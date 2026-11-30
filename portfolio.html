@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rohit Kumar | Bioinformatics Project Portfolio</title>
+<style>
+:root{--bg:#0b1220;--panel:#121d30;--text:#edf3ff;--muted:#a8b7cc;--accent:#54d6c8;--line:#263750}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(140deg,#0b1220,#101d31 65%,#102b3b);color:var(--text);font:16px/1.65 system-ui,Segoe UI,Arial,sans-serif}
+.wrap{max-width:1050px;margin:auto;padding:36px 22px 70px}.top{display:flex;justify-content:space-between;gap:20px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:18px}
+.tag{color:var(--accent);letter-spacing:.12em;text-transform:uppercase;font-size:.78rem;font-weight:700}
+h1{font-size:clamp(2.3rem,6vw,4.5rem);line-height:1.05;margin:28px 0 14px}h2{font-size:1.4rem;margin:0 0 14px}h3{margin:0 0 8px}
+p{color:var(--muted)}.hero{padding:58px 0 42px;max-width:850px}.hero p{font-size:1.15rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:20px 0 34px}
+.card{background:rgba(18,29,48,.88);border:1px solid var(--line);border-radius:16px;padding:22px}
+.pill{display:inline-block;border:1px solid #31556a;color:#9debe2;border-radius:30px;padding:5px 11px;margin:4px;font-size:.86rem}
+section{margin:34px 0}.steps{counter-reset:n;list-style:none;padding:0}.steps li{counter-increment:n;padding:12px 14px 12px 52px;position:relative;border-left:1px solid #31556a;margin-left:12px;color:var(--muted)}
+.steps li:before{content:counter(n);position:absolute;left:-13px;top:12px;background:#1c5661;color:white;border-radius:50%;width:26px;height:26px;text-align:center;line-height:26px}
+a{color:var(--accent)}footer{border-top:1px solid var(--line);padding-top:20px;color:var(--muted);margin-top:45px}
+.small{font-size:.9rem}.highlight{color:var(--accent);font-weight:650}
+</style></head>
+<body><main class="wrap">
+<div class="top"><strong>ROHIT KUMAR</strong><span class="tag">Project Portfolio · 2026</span></div>
+<header class="hero">
+<div class="tag">Bioinformatics · Python · Genomics</div>
+<h1>Automated Genomic Sequence Homology &amp; NCBI BLAST Variant Screening Pipeline</h1>
+<p>A Python-based bioinformatics workflow to retrieve genomic or protein sequences, identify homologous matches with NCBI BLAST, quantify sequence similarity and screen curated variant positions.</p>
+<span class="pill">Python 3</span><span class="pill">Biopython</span><span class="pill">NCBI Entrez</span><span class="pill">BLAST</span><span class="pill">GenBank + UniProt</span>
+</header>
+<section><h2>Project at a glance</h2><div class="grid">
+<div class="card"><div class="tag">01 · Retrieval</div><h3>Sequence acquisition</h3><p>Fetch FASTA records from NCBI Entrez or UniProt using accession numbers.</p></div>
+<div class="card"><div class="tag">02 · Alignment</div><h3>Automated BLAST</h3><p>Run blastp or blastn searches and parse XML results with Biopython.</p></div>
+<div class="card"><div class="tag">03 · Analysis</div><h3>Homology metrics</h3><p>Calculate E-values, identity, similarity, gaps and query coverage.</p></div>
+<div class="card"><div class="tag">04 · Screening</div><h3>Variant comparison</h3><p>Compare sequence positions against a curated SNP reference table.</p></div>
+</div></section>
+<section><h2>Workflow</h2><ol class="steps">
+<li>Retrieve a target sequence using its NCBI accession.</li><li>Choose a compatible BLAST program and reference database.</li><li>Parse alignments and calculate identity/similarity percentages.</li><li>Filter candidate homologs using E-value and identity thresholds.</li><li>Screen supplied known variant positions and export reports.</li></ol></section>
+<section><h2>Expected deliverables</h2><div class="card"><ul>
+<li>Reusable Python command-line pipeline</li><li>Retrieved FASTA and raw BLAST XML files</li><li>Tabular homology results in CSV format</li><li>Markdown report with filtered matches and variant-screening summary</li><li>Reproducible setup instructions and sample variant CSV template</li></ul></div></section>
+<section><h2>Technical stack</h2><p>Python 3 · Biopython · Entrez E-utilities · NCBI BLAST · FASTA · XML · CSV · Markdown</p></section>
+<section><h2>About the author</h2><div class="card"><h3>Rohit Kumar</h3><p>Biomedical and Robotics Engineering student with an interest in Python development, AI, robotics and applying computational tools to engineering and life-science problems.</p><p class="small">Portfolio project prepared as an educational bioinformatics implementation. Results should be validated before scientific or clinical interpretation.</p></div></section>
+<footer>© 2026 Rohit Kumar · Automated Genomic Sequence Homology &amp; Variant Screening</footer>
+</main></body></html>
